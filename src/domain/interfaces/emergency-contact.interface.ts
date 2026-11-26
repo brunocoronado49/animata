@@ -1,4 +1,4 @@
 export interface EmergencyContact {
-  name: string;
-  phone: string;
+    name: string;
+    phone: string;
 }

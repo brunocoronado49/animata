@@ -3,19 +3,19 @@ import { MongoDatabase } from './data';
 import { AppRoutes, Server } from './presentation';
 
 (() => {
-  main();
+    main();
 })();
 
 async function main() {
-  await MongoDatabase.connect({
-    mongoUri: envs.MONGO_URL,
-    dbName: envs.MONGODB_NAME,
-  });
+    await MongoDatabase.connect({
+        mongoUri: envs.MONGO_URL,
+        dbName: envs.MONGODB_NAME,
+    });
 
-  const server = new Server({
-    port: envs.PORT,
-    router: AppRoutes.routes,
-  });
+    const server = new Server({
+        port: envs.PORT,
+        router: AppRoutes.routes,
+    });
 
-  await server.startServer();
+    await server.startServer();
 }
